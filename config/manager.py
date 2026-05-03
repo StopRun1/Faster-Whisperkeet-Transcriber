@@ -40,6 +40,7 @@ class ConfigManager:
         "curate_transcription": True,
         "clipboard_append_mode": False,
         "without_timestamps": True,
+        "include_timestamps": False,
         "word_timestamps": False,
         "beam_size": 5,
         "vad_filter": True,
@@ -165,7 +166,7 @@ class ConfigManager:
 
         try:
             if self._config_path.exists():
-                with self._config_path.open() as f:
+                with self._config_path.open(encoding="utf-8") as f:
                     loaded_config = yaml.safe_load(f) or {}
             else:
                 logger.info("Config file not found, creating with defaults")
@@ -230,7 +231,7 @@ class ConfigManager:
             validated_config = copy.deepcopy(config)
             self._validate_and_sanitize(validated_config)
 
-            with self._config_path.open("w") as f:
+            with self._config_path.open("w", encoding="utf-8") as f:
                 yaml.safe_dump(validated_config, f, sort_keys=False)
 
             self._config_cache = validated_config
